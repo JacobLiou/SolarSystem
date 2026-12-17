@@ -30,7 +30,7 @@
 - 技术栈:**Godot 4(.NET 版)+ C#**(ADR-001、ADR-002)
 - 优先级裁判:**视觉艺术 > 技术学习**
 - V2 愿景:用户自造星系的创意工具 → **数据驱动架构是伏笔**
-- 当前阶段:设计冻结,实现未开始 → 看 [tasks/](tasks/)
+- 当前阶段:骨架就绪(TASK-001 done),下一步 V1 视觉实现 → 看 [tasks/](tasks/)
 - 意图权威源:[docs/intention/Intension.md](docs/intention/Intension.md)
 
 ## 2. 硬规则(红线,违反 = 返工)
@@ -99,16 +99,20 @@ knowledge/
 
 | 事实 | 值 |
 |---|---|
-| 引擎 | Godot 4.x .NET 版(**未安装**,见 TASK-001) |
+| 引擎 | Godot **4.8-stable mono**(已安装):`C:\Users\menghl2\WorkSpace\Tools\Godot_v4.8-stable_mono_win64\`,事实见 [knowledge/technology/engine-install.md](knowledge/technology/engine-install.md) |
 | 语言 | C#(唯一脚本语言,ADR-001) |
-| SDK | .NET 10(10.0.404);Godot 模板默认 net8.0,需重定向 |
+| SDK | .NET 10(10.0.404);目标框架 **net10.0**,Godot.NET.Sdk/4.8.0 原生支持 |
 | IDE | Visual Studio 2022 |
-| 平台 | Windows;路径含空格时命令必须加引号 |
+| 平台 | Windows;路径含空格时命令必须加引号;**命令行捕获输出必须用 `_console.exe` 变体** |
 
 ```bash
-dotnet build                            # C# 编译验证
-godot --headless --import --path .      # 资源导入验证(引擎装好后)
-godot --path .                          # 运行
+# 引擎命令行(统一用 console 变体)
+GODOT="C:/Users/menghl2/WorkSpace/Tools/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64_console.exe"
+
+dotnet build                            # C# 编译验证(输出到 .godot/mono/temp/bin/Debug/)
+"$GODOT" --headless --import --path .   # 资源导入验证(生成/刷新 .godot/)
+"$GODOT" --headless --path . --quit     # 无头运行主场景验证
+"$GODOT" --path .                       # 带窗口运行
 ```
 
 ## 6. 验证(改完必跑)
@@ -156,3 +160,4 @@ godot --path .                          # 运行
 | 日期 | 变更 |
 |---|---|
 | 2026-12-17 | 初版:依《AI Native Repository最佳实践》定契约与路由 |
+| 2026-12-17 | TASK-001 完成:更新第 1 节阶段、第 5 节引擎事实与命令 |

@@ -11,8 +11,10 @@
 
 ## 当前状态
 
-设计冻结(V1 目标画面已定,见 [Intension](docs/intention/Intension.md));实现未开始。
-下一步:[TASK-001 引擎安装与项目骨架](tasks/TASK-001-godot-env-setup.md)。
+项目骨架就绪:[TASK-001](tasks/TASK-001-godot-env-setup.md) 已完成——
+Godot 4.8-stable mono(.NET 10.0.15 运行时)已安装于 `WorkSpace\Tools\`,
+`dotnet build` / 资源导入 / 主场景运行三重验证通过。
+下一步:V1 视觉实现(见 [Intension §三](docs/intention/Intension.md))。
 
 ## 文档地图
 
@@ -35,10 +37,25 @@
 
 ## 快速开始
 
-待 TASK-001 完成后补充。
+前置:本机 .NET 10 SDK(TASK-001 已验证,无需额外运行时)。
+
+```bash
+# 构建 C# 程序集
+dotnet build
+
+# 无头验证(不开窗口,应输出 "Solar Orrery online — runtime: .NET 10.x")
+GODOT="C:/Users/menghl2/WorkSpace/Tools/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64_console.exe"
+"$GODOT" --headless --path . --quit
+
+# 带窗口运行
+"$GODOT" --path .
+```
+
+引擎事实与踩坑记录:[knowledge/technology/engine-install.md](knowledge/technology/engine-install.md)。
 
 ## 修订记录
 
 | 日期 | 变更 |
 |---|---|
 | 2026-12-17 | 初版 |
+| 2026-12-17 | TASK-001 完成:补快速开始,更新当前状态 |
