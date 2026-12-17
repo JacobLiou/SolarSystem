@@ -30,7 +30,7 @@
 - 技术栈:**Godot 4(.NET 版)+ C#**(ADR-001、ADR-002)
 - 优先级裁判:**视觉艺术 > 技术学习**
 - V2 愿景:用户自造星系的创意工具 → **数据驱动架构是伏笔**
-- 当前阶段:视觉 L1 已交付(TASK-003,窗口走查待确认),下一步 [TASK-004 行星与轨道光效](tasks/TASK-004-orbit-visual-effects.md);V1 分解见 [docs/prd/V1-PRD.md](docs/prd/V1-PRD.md)
+- 当前阶段:视觉 L2 已交付(TASK-004,窗口走查待确认),下一步 [TASK-005 导航台 HUD](tasks/TASK-005-nav-console-hud.md);V1 分解见 [docs/prd/V1-PRD.md](docs/prd/V1-PRD.md)
 - 意图权威源:[docs/intention/Intension.md](docs/intention/Intension.md)
 
 ## 2. 硬规则(红线,违反 = 返工)

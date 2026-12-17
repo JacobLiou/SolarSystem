@@ -13,7 +13,7 @@
 - 行星拖尾(渐隐弧光)方案
 - 性能预算与绘制策略
 
-当前状态:✅ [sun-and-starfield.md](sun-and-starfield.md)(TASK-003 交付:theme.json 契约、星域/太阳 shader 方案、HDR 截图陷阱;踩坑沉淀见 [knowledge/technology](../../knowledge/technology/godot-2d-rendering-notes.md))。
+当前状态:✅ [sun-and-starfield.md](sun-and-starfield.md)(TASK-003)、[orbit-and-trail-effects.md](orbit-and-trail-effects.md)(TASK-004);踩坑沉淀见 [knowledge/technology](../../knowledge/technology/godot-2d-rendering-notes.md)。
 
 ## 修订记录
 
@@ -21,3 +21,4 @@
 |---|---|
 | 2026-12-17 | 初版占位 |
 | 2026-12-17 | 收录首篇:《深空星域与太阳光晕》(TASK-003) |
+| 2026-12-17 | 收录:《行星与轨道光效》(TASK-004) |

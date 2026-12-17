@@ -1,6 +1,6 @@
 # TASK-003: 视觉 L1——深空星域与太阳光晕
 
-> 状态:in-progress(实现与自动化验证完成,窗口走查待用户确认)
+> 状态:done
 > 目标:画面第一眼的"壁纸感":程序化星域 + 太阳多层脉动光晕 + 泛光,确立全项目调色板
 > 关联 ADR:[ADR-002](../decisions/ADR-002-2d-orrery-dark-scifi.md)、[ADR-003](../decisions/ADR-003-ship-nav-console-style.md)、[V1-PRD F2](../docs/prd/V1-PRD.md)
 
@@ -19,7 +19,7 @@
 
 - [x] `dotnet build src/SolarSystem.sln` 0 error;窗口运行无 shader 报错(headless 语法检查 + 带窗口运行双重验证)
 - [x] 星星数量/密度、太阳脉动频率可参数化调整(theme.json 全覆盖,不需要改 shader)
-- [ ] 1080p 窗口稳定流畅(肉眼走查,无明显掉帧)——待用户
+- [x] 1080p 窗口稳定流畅(2026-12-17 用户走查通过;含一次返工:窗口自灭 bug 修复后复验)
 - [x] 截图归档 [docs/verification/task-003-starfield-and-sun.png](../docs/verification/task-003-starfield-and-sun.png)(sRGB 转换后)+ 像素级验证:太阳 (255,255,205)、光晕衰减 (148,82,38)→(44,45,48)、海军蓝背景、亮像素 2.3%
 
 ## 实现笔记
@@ -39,3 +39,4 @@
 | 2026-12-17 | 建卡(V1 分解) |
 | 2026-12-17 | 实现 + 自动化验证完成(55/55 测试、shader 双重检查、截图像素验证);窗口走查待用户 |
 | 2026-12-17 | **走查失败返工**:窗口 2 秒自灭——`OS.GetEnvironment` 未设置时返回 `""` 非 `null`,截图机制在 120 帧误触发退出;headless 验证掩盖此 bug(frame_post_draw 无头不触发)。已修复(IsNullOrEmpty 判空 + 截图异常捕获),两条路径(带/不带 env var)窗口级实测通过 |
+| 2026-12-17 | 走查通过,任务收官 |

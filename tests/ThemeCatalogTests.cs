@@ -25,6 +25,18 @@ public class ThemeCatalogTests
 
     private const string StarsSection = "\"stars\": { \"colorHex\": \"#cfe4ff\", \"brightColorHex\": \"#fff8ec\", \"cellSizePx\": 44, \"density\": 0.32, \"maxSizePx\": 1.8, \"twinkleSpeed\": 1.1, \"twinkleAmount\": 0.4 },";
 
+    private const string FullJson = """
+    {
+      "background": { "top": "#070b16", "bottom": "#02030a" },
+      "stars": { "colorHex": "#cfe4ff", "brightColorHex": "#fff8ec", "cellSizePx": 44, "density": 0.32, "maxSizePx": 1.8, "twinkleSpeed": 1.1, "twinkleAmount": 0.4 },
+      "sun": { "glowColorHex": "#ff8f3c", "glowDiameterPx": 340, "pulsePeriodSec": 4.5, "pulseAmount": 0.09 },
+      "planetGlow": { "scale": 3.0, "intensity": 0.8 },
+      "orbits": { "baseAlpha": 0.32, "brightenWidthDeg": 22.0, "brightenBoost": 1.8, "lineWidthPx": 1.2 },
+      "trail": { "lengthDeg": 32.0, "widthPx": 1.6, "maxAlpha": 0.75 },
+      "accent": { "primaryHex": "#39d3c8", "secondaryHex": "#8a7dff" }
+    }
+    """;
+
     [Fact]
     public void RealTheme_LoadsAndValid()
     {
@@ -57,6 +69,43 @@ public class ThemeCatalogTests
         Assert.Equal(340.0, theme.Sun.GlowDiameterPx);
         Assert.Equal(4.5, theme.Sun.PulsePeriodSec);
     }
+
+    [Fact]
+    public void VisualSections_LoadFromJson()
+    {
+        var theme = ThemeCatalog.FromJson(FullJson);
+
+        Assert.Equal(3.0, theme.PlanetGlow.Scale);
+        Assert.Equal(0.8, theme.PlanetGlow.Intensity);
+        Assert.Equal(22.0, theme.Orbits.BrightenWidthDeg);
+        Assert.Equal(1.8, theme.Orbits.BrightenBoost);
+        Assert.Equal(32.0, theme.Trail.LengthDeg);
+        Assert.Equal(0.75, theme.Trail.MaxAlpha);
+    }
+
+    [Fact]
+    public void MissingVisualSections_FallBackToDefaults()
+    {
+        var theme = ThemeCatalog.FromJson(MinimalJson);
+
+        Assert.Equal(3.0, theme.PlanetGlow.Scale);
+        Assert.Equal(0.32, theme.Orbits.BaseAlpha);
+        Assert.Equal(22.0, theme.Orbits.BrightenWidthDeg);
+        Assert.Equal(1.6, theme.Trail.WidthPx);
+        Assert.Equal(0.75, theme.Trail.MaxAlpha);
+    }
+
+    [Theory]
+    [InlineData("\"scale\": 3.0", "\"scale\": 1.0")]
+    [InlineData("\"intensity\": 0.8", "\"intensity\": 9")]
+    [InlineData("\"baseAlpha\": 0.32", "\"baseAlpha\": 0.01")]
+    [InlineData("\"brightenWidthDeg\": 22.0", "\"brightenWidthDeg\": 2")]
+    [InlineData("\"brightenBoost\": 1.8", "\"brightenBoost\": 9")]
+    [InlineData("\"lengthDeg\": 32.0", "\"lengthDeg\": 200")]
+    [InlineData("\"widthPx\": 1.6", "\"widthPx\": 9")]
+    [InlineData("\"maxAlpha\": 0.75", "\"maxAlpha\": 0.01")]
+    public void Rejects_InvalidVisualValues(string valid, string invalid)
+        => Assert.Throws<ThemeCatalogException>(() => ThemeCatalog.FromJson(FullJson.Replace(valid, invalid)));
 
     [Fact]
     public void LoadFromFile_MissingFile_Throws()

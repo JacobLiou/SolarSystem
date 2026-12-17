@@ -18,6 +18,21 @@
     "pulsePeriodSec": 4.5,
     "pulseAmount": 0.09
   },
+  "planetGlow": {
+    "scale": 3.0,
+    "intensity": 0.8
+  },
+  "orbits": {
+    "baseAlpha": 0.32,
+    "brightenWidthDeg": 22.0,
+    "brightenBoost": 1.8,
+    "lineWidthPx": 1.2
+  },
+  "trail": {
+    "lengthDeg": 32.0,
+    "widthPx": 1.6,
+    "maxAlpha": 0.75
+  },
   "accent": {
     "primaryHex": "#39d3c8",
     "secondaryHex": "#8a7dff"
