@@ -1,0 +1,23 @@
+{
+  "epoch": "2026-01-01T00:00:00Z",
+  "distanceCompression": {
+    "minPx": 100.0,
+    "maxPx": 900.0
+  },
+  "sun": {
+    "name": "Sol",
+    "nameZh": "太阳",
+    "colorHex": "#ffcf7a",
+    "sizePx": 26.0
+  },
+  "planets": [
+    { "name": "Mercury", "nameZh": "水星", "semiMajorAxisAu": 0.387, "periodDays": 87.969, "colorHex": "#9aa3b2", "sizePx": 4.0, "initialPhaseRad": 0.5 },
+    { "name": "Venus", "nameZh": "金星", "semiMajorAxisAu": 0.723, "periodDays": 224.701, "colorHex": "#e6c98d", "sizePx": 6.0, "initialPhaseRad": 2.1 },
+    { "name": "Earth", "nameZh": "地球", "semiMajorAxisAu": 1.000, "periodDays": 365.256, "colorHex": "#4db8ff", "sizePx": 6.0, "initialPhaseRad": 4.0 },
+    { "name": "Mars", "nameZh": "火星", "semiMajorAxisAu": 1.524, "periodDays": 686.980, "colorHex": "#ff7a5c", "sizePx": 5.0, "initialPhaseRad": 5.4 },
+    { "name": "Jupiter", "nameZh": "木星", "semiMajorAxisAu": 5.203, "periodDays": 4332.59, "colorHex": "#e8a06a", "sizePx": 12.0, "initialPhaseRad": 1.2 },
+    { "name": "Saturn", "nameZh": "土星", "semiMajorAxisAu": 9.537, "periodDays": 10759.22, "colorHex": "#d9c08a", "sizePx": 10.0, "initialPhaseRad": 3.3 },
+    { "name": "Uranus", "nameZh": "天王星", "semiMajorAxisAu": 19.191, "periodDays": 30688.5, "colorHex": "#6fe3e3", "sizePx": 8.0, "initialPhaseRad": 0.9 },
+    { "name": "Neptune", "nameZh": "海王星", "semiMajorAxisAu": 30.069, "periodDays": 60182.0, "colorHex": "#5c7aff", "sizePx": 8.0, "initialPhaseRad": 2.8 }
+  ]
+}

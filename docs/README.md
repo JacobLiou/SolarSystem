@@ -14,8 +14,8 @@
 |---|---|---|
 | [intention/](intention/Intension.md) | WHY:为什么做、边界、优先级 | ✅ [Intension.md](intention/Intension.md) |
 | [prd/](prd/README.md) | WHAT:产品需求 | ✅ [V1-PRD.md](prd/V1-PRD.md) |
-| [spec/](spec/README.md) | CONTRACT:精确、可验证的行为 | 空,建议首篇《V1 视觉与交互契约》 |
-| [architecture/](architecture/README.md) | SYSTEM:结构与模块边界 | 空,TASK-001 后写首篇 |
+| [spec/](spec/README.md) | CONTRACT:精确、可验证的行为 | ✅ [data-and-behavior-contract.md](spec/data-and-behavior-contract.md) |
+| [architecture/](architecture/README.md) | SYSTEM:结构与模块边界 | ✅ [modules-and-dataflow.md](architecture/modules-and-dataflow.md) |
 | [design/](design/README.md) | HOW:实现设计 | 空,随实现演进 |
 | [context/](context/README.md) | 背景与外部事实 | 空 |
 | [verification/](verification/README.md) | PROVE:验证策略与证据 | 空 |

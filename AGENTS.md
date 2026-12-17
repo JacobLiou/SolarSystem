@@ -30,7 +30,7 @@
 - 技术栈:**Godot 4(.NET 版)+ C#**(ADR-001、ADR-002)
 - 优先级裁判:**视觉艺术 > 技术学习**
 - V2 愿景:用户自造星系的创意工具 → **数据驱动架构是伏笔**
-- 当前阶段:骨架就绪(TASK-001 done),下一步 [TASK-002 基础框架](tasks/TASK-002-base-framework.md);V1 分解见 [docs/prd/V1-PRD.md](docs/prd/V1-PRD.md)
+- 当前阶段:基础框架已交付(TASK-002,窗口走查待确认),下一步 [TASK-003 星域与太阳](tasks/TASK-003-starfield-and-sun.md);V1 分解见 [docs/prd/V1-PRD.md](docs/prd/V1-PRD.md)
 - 意图权威源:[docs/intention/Intension.md](docs/intention/Intension.md)
 
 ## 2. 硬规则(红线,违反 = 返工)

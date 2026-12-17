@@ -14,7 +14,11 @@
 项目骨架就绪:[TASK-001](tasks/TASK-001-godot-env-setup.md) 已完成——
 Godot 4.8-stable mono(.NET 10.0.15 运行时)已安装于 `WorkSpace\Tools\`,
 `dotnet build` / 资源导入 / 主场景运行三重验证通过。
-V1 已分解为 6 个任务([V1-PRD](docs/prd/V1-PRD.md)),下一步:**[TASK-002 基础框架](tasks/TASK-002-base-framework.md)**。
+
+**基础框架已交付:[TASK-002](tasks/TASK-002-base-framework.md)**——
+数据驱动行星(8 颗,json)、SimClock、对数压缩轨道、相机;39/39 单元测试全绿,
+headless 运动自检通过(窗口肉眼走查待确认)。
+V1 分解见 [V1-PRD](docs/prd/V1-PRD.md),下一步:[TASK-003 星域与太阳](tasks/TASK-003-starfield-and-sun.md)。
 
 ## 文档地图
 
