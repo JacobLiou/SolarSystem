@@ -16,7 +16,7 @@
 | [prd/](prd/README.md) | WHAT:产品需求 | ✅ [V1-PRD.md](prd/V1-PRD.md) |
 | [spec/](spec/README.md) | CONTRACT:精确、可验证的行为 | ✅ [data-and-behavior-contract.md](spec/data-and-behavior-contract.md) |
 | [architecture/](architecture/README.md) | SYSTEM:结构与模块边界 | ✅ [modules-and-dataflow.md](architecture/modules-and-dataflow.md) |
-| [design/](design/README.md) | HOW:实现设计 | 空,随实现演进 |
+| [design/](design/README.md) | HOW:实现设计 | ✅ [sun-and-starfield.md](design/sun-and-starfield.md) |
 | [context/](context/README.md) | 背景与外部事实 | 空 |
 | [verification/](verification/README.md) | PROVE:验证策略与证据 | 空 |
 

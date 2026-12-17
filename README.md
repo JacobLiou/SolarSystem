@@ -15,10 +15,10 @@
 Godot 4.8-stable mono(.NET 10.0.15 运行时)已安装于 `WorkSpace\Tools\`,
 `dotnet build` / 资源导入 / 主场景运行三重验证通过。
 
-**基础框架已交付:[TASK-002](tasks/TASK-002-base-framework.md)**——
-数据驱动行星(8 颗,json)、SimClock、对数压缩轨道、相机;39/39 单元测试全绿,
-headless 运动自检通过(窗口肉眼走查待确认)。
-V1 分解见 [V1-PRD](docs/prd/V1-PRD.md),下一步:[TASK-003 星域与太阳](tasks/TASK-003-starfield-and-sun.md)。
+**基础框架已交付:[TASK-002](tasks/TASK-002-base-framework.md)(done)**——数据驱动行星、SimClock、对数压缩轨道、相机;55 项单元测试全绿。
+**视觉 L1 已交付:[TASK-003](tasks/TASK-003-starfield-and-sun.md)**——深空星域(双层星+闪烁)、太阳三层光晕+脉动、
+泛光,theme.json 调色板数据驱动(窗口走查待确认)。
+V1 分解见 [V1-PRD](docs/prd/V1-PRD.md),下一步:[TASK-004 行星与轨道光效](tasks/TASK-004-orbit-visual-effects.md)。
 
 ## 文档地图
 

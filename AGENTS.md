@@ -30,7 +30,7 @@
 - 技术栈:**Godot 4(.NET 版)+ C#**(ADR-001、ADR-002)
 - 优先级裁判:**视觉艺术 > 技术学习**
 - V2 愿景:用户自造星系的创意工具 → **数据驱动架构是伏笔**
-- 当前阶段:基础框架已交付(TASK-002,窗口走查待确认),下一步 [TASK-003 星域与太阳](tasks/TASK-003-starfield-and-sun.md);V1 分解见 [docs/prd/V1-PRD.md](docs/prd/V1-PRD.md)
+- 当前阶段:视觉 L1 已交付(TASK-003,窗口走查待确认),下一步 [TASK-004 行星与轨道光效](tasks/TASK-004-orbit-visual-effects.md);V1 分解见 [docs/prd/V1-PRD.md](docs/prd/V1-PRD.md)
 - 意图权威源:[docs/intention/Intension.md](docs/intention/Intension.md)
 
 ## 2. 硬规则(红线,违反 = 返工)
@@ -129,6 +129,8 @@ dotnet test src/SolarSystem.sln         # 单元测试(tests/)
 | C# 代码 | `dotnet build src/SolarSystem.sln` 0 error |
 | 逻辑层代码/数据 | `dotnet test src/SolarSystem.sln` 全绿 |
 | 场景/资源 | `godot --headless --import --path src` 成功 |
+| shader | headless 运行无 SHADER ERROR;带窗口运行无报错 |
+| 视觉效果 | 窗口走查 + 证据截图:`ORRERY_SCREENSHOT=<path>` 运行 → 提交 PNG 到 docs/verification/ |
 | 文档 | 相对链接全部可解析;导航索引已同步 |
 | 任务声称完成 | 任务卡验收标准逐条勾选,并留证据(命令输出/截图引用) |
 
@@ -172,3 +174,4 @@ dotnet test src/SolarSystem.sln         # 单元测试(tests/)
 | 2026-12-17 | V1 分解落地:第 1 节阶段指向 TASK-002 与 V1-PRD |
 | 2026-12-17 | 结构重组:第 3/5/6 节更新为 src + tests 布局(用户裁决根目录清洁化) |
 | 2026-12-17 | 第 5 节补人类便捷入口(run.cmd / test.cmd) |
+| 2026-12-17 | TASK-003:第 1 节阶段、第 6 节验证表补 shader 与视觉证据行 |

@@ -4,7 +4,7 @@ using SolarSystem.Core;
 
 namespace SolarSystem.Scripts;
 
-/// <summary>太阳系视图:加载目录、实例化行星、绘制轨道与太阳(spec §6 占位渲染)。</summary>
+/// <summary>太阳系视图:加载目录、实例化行星与太阳、绘制轨道。</summary>
 public partial class SolarSystemView : Node2D
 {
     private const int OrbitPointCount = 128;
@@ -19,9 +19,9 @@ public partial class SolarSystemView : Node2D
 
     public override void _Ready()
     {
-        if (!FileAccess.FileExists(DataPath))
+        if (!Godot.FileAccess.FileExists(DataPath))
             throw new PlanetCatalogException($"数据文件不存在: {DataPath}");
-        Catalog = PlanetCatalog.FromJson(FileAccess.GetFileAsString(DataPath));
+        Catalog = PlanetCatalog.FromJson(Godot.FileAccess.GetFileAsString(DataPath));
         foreach (var spec in Catalog.Planets)
         {
             var node = PlanetNode.Create(spec);
@@ -30,9 +30,17 @@ public partial class SolarSystemView : Node2D
         }
     }
 
+    public void ApplyTheme(ThemeSpec theme)
+    {
+        var sun = new SunNode();
+        sun.Configure(Catalog.Sun, theme);
+        AddChild(sun);
+        MoveChild(sun, 0);
+        QueueRedraw();
+    }
+
     public override void _Draw()
     {
-        DrawCircle(Vector2.Zero, Catalog.Sun.SizePx, Palette.FromHex(Catalog.Sun.ColorHex));
         foreach (var planet in _planets)
         {
             var radius = (float)Catalog.CompressAuToPx(planet.Spec.SemiMajorAxisAu);

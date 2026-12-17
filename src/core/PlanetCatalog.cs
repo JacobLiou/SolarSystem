@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
-using System.Text.RegularExpressions;
 
 namespace SolarSystem.Core;
 
@@ -16,7 +15,6 @@ public sealed class PlanetCatalogException : Exception
 /// <summary>行星目录:加载 + 校验 + 压缩(spec §1/§2)。</summary>
 public sealed class PlanetCatalog
 {
-    private static readonly Regex HexPattern = new("^#[0-9A-Fa-f]{6}$", RegexOptions.Compiled);
     private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
 
     public IReadOnlyList<PlanetSpec> Planets { get; }
@@ -81,7 +79,7 @@ public sealed class PlanetCatalog
                 throw new PlanetCatalogException($"{label}: semiMajorAxisAu 必须 > 0,实际 {p.SemiMajorAxisAu}");
             if (p.PeriodDays <= 0)
                 throw new PlanetCatalogException($"{label}: periodDays 必须 > 0,实际 {p.PeriodDays}");
-            if (!HexPattern.IsMatch(p.ColorHex ?? ""))
+            if (!ColorFormat.IsValidHex(p.ColorHex))
                 throw new PlanetCatalogException($"{label}: colorHex 非法(应为 #RRGGBB),实际 \"{p.ColorHex}\"");
             if (p.SizePx < 1 || p.SizePx > 50)
                 throw new PlanetCatalogException($"{label}: sizePx 应在 [1, 50],实际 {p.SizePx}");
@@ -121,7 +119,7 @@ public sealed class PlanetCatalog
             throw new PlanetCatalogException("sun 不能缺失");
         if (string.IsNullOrWhiteSpace(sun.Name) || string.IsNullOrWhiteSpace(sun.NameZh))
             throw new PlanetCatalogException("sun.name / sun.nameZh 不能为空");
-        if (!HexPattern.IsMatch(sun.ColorHex ?? ""))
+        if (!ColorFormat.IsValidHex(sun.ColorHex))
             throw new PlanetCatalogException($"sun.colorHex 非法(应为 #RRGGBB),实际 \"{sun.ColorHex}\"");
         if (sun.SizePx < 4 || sun.SizePx > 64)
             throw new PlanetCatalogException($"sun.sizePx 应在 [4, 64],实际 {sun.SizePx}");

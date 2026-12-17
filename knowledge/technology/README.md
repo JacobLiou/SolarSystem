@@ -13,7 +13,7 @@ Godot 4 / C# / .NET 的经验记录:
 - Godot shader 语法笔记
 - C# 与场景树/信号交互的坑
 
-当前状态:✅ [engine-install.md](engine-install.md)(TASK-001 产出);后续主题随实现演进。
+当前状态:✅ [engine-install.md](engine-install.md)、[godot-2d-rendering-notes.md](godot-2d-rendering-notes.md);后续主题随实现演进。
 
 ## 修订记录
 
@@ -21,3 +21,4 @@ Godot 4 / C# / .NET 的经验记录:
 |---|---|
 | 2026-12-17 | 初版占位 |
 | 2026-12-17 | 收录首篇:引擎安装记录 |
+| 2026-12-17 | 收录:2D 渲染管线笔记(TASK-003 踩坑沉淀) |

@@ -1,6 +1,6 @@
 # TASK-002: 基础框架——数据驱动骨架、时间系统与轨道引擎
 
-> 状态:in-progress(代码与自动化验证完成,窗口走查待用户确认)
+> 状态:done
 > 目标:一个机制完整但无特效的太阳系仪——8 行星由数据文件驱动、按真实周期沿对数压缩轨道运动,相机可平移缩放
 > 关联 ADR:[ADR-001](../decisions/ADR-001-godot-csharp-tech-stack.md)、[ADR-002](../decisions/ADR-002-2d-orrery-dark-scifi.md)、[ADR-003](../decisions/ADR-003-ship-nav-console-style.md)、[V1-PRD F1](../docs/prd/V1-PRD.md)
 
@@ -40,7 +40,7 @@ TASK-001 完成环境与项目骨架。本任务是 V1 的**结构性地基**(�
 
 - [x] `dotnet build src/SolarSystem.sln` 0 error 0 warning
 - [x] 单元测试全绿(`dotnet test src/SolarSystem.sln`):**39/39**——数据加载(行星数 = 8、10 项字段校验拒绝用例)、压缩半径单调递增、角度公式抽查(含方向/负时间)、SimClock 推进/暂停/倒放/非法输入
-- [ ] 窗口运行:8 行星沿细轨道线运动,**水星肉眼可见地快于海王星**;拖拽平移、滚轮缩放可用(待用户走查)
+- [x] 窗口运行:8 行星沿细轨道线运动,**水星肉眼可见地快于海王星**;拖拽平移、滚轮缩放可用(2026-12-17 用户走查通过)
 - [x] 行星渲染为纯色圆点 + 细轨道线(无特效——特效属 TASK-003/004)
 - [x] `Main.cs` runtime 自证打印保留;新增 SimClock 自检打印:`[SimClock] frame=300 day=22.1` / `frame=600 day=45.1`(headless 运动证明)
 - [x] 文档 A 组两项完成且导航索引已同步(spec / architecture README、docs/README、根 README、AGENTS §1)
@@ -61,3 +61,4 @@ TASK-001 完成环境与项目骨架。本任务是 V1 的**结构性地基**(�
 | 2026-12-17 | 建卡(V1 分解,用户确认基础框架为第二步) |
 | 2026-12-17 | 结构重组适配:planets.json 落位 src/data/;数据自检从 headless 打印升级为 tests/ 单元测试 |
 | 2026-12-17 | 实现 + 自动化验证完成(39/39 测试、build/import/headless 全绿);窗口走查待用户确认 |
+| 2026-12-17 | 窗口走查通过,任务收官 |

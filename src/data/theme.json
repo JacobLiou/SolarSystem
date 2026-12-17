@@ -1,0 +1,25 @@
+{
+  "background": {
+    "top": "#070b16",
+    "bottom": "#02030a"
+  },
+  "stars": {
+    "colorHex": "#cfe4ff",
+    "brightColorHex": "#fff8ec",
+    "cellSizePx": 44,
+    "density": 0.32,
+    "maxSizePx": 1.8,
+    "twinkleSpeed": 1.1,
+    "twinkleAmount": 0.4
+  },
+  "sun": {
+    "glowColorHex": "#ff8f3c",
+    "glowDiameterPx": 340,
+    "pulsePeriodSec": 4.5,
+    "pulseAmount": 0.09
+  },
+  "accent": {
+    "primaryHex": "#39d3c8",
+    "secondaryHex": "#8a7dff"
+  }
+}

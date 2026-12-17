@@ -1,13 +1,35 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/Main.cs" id="1_main"]
 [ext_resource type="Script" path="res://scripts/CameraController.cs" id="2_cam"]
 [ext_resource type="Script" path="res://scripts/SolarSystemView.cs" id="3_view"]
+[ext_resource type="Script" path="res://scripts/StarfieldController.cs" id="4_star"]
+
+[sub_resource type="Environment" id="Environment_orrery"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 1.05
+glow_bloom = 0.06
+glow_blend_mode = 0
+glow_hdr_threshold = 1.05
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Starfield" type="Node2D" parent="."]
+[node name="Starfield" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Background" type="ColorRect" parent="Starfield"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_star")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_orrery")
 
 [node name="World" type="Node2D" parent="."]
 
