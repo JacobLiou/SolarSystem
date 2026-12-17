@@ -43,6 +43,17 @@ V1 分解见 [V1-PRD](docs/prd/V1-PRD.md),下一步:[TASK-003 星域与太阳](t
 
 前置:本机 .NET 10 SDK(TASK-001 已验证,无需额外运行时)。
 
+**最简方式(双击或终端执行仓库根脚本):**
+
+| 脚本 | 作用 |
+|---|---|
+| `run.cmd` | dotnet build(增量)+ 窗口运行;首次自动导入资源 |
+| `test.cmd` | 单元测试(tests/) |
+
+**编译说明**:C# 编译用 `dotnet build src/SolarSystem.sln`(输出到 `src/.godot/mono/temp/bin/Debug/`,Godot 启动时只加载该 dll)。**不存在 `godot build` 命令**——Godot 编辑器内部的 Build 按钮同样是调 MSBuild 编译这份 sln,效果等价。
+
+**原始命令(与脚本等价):**
+
 ```bash
 # 构建(游戏 + 测试)与单元测试
 dotnet build src/SolarSystem.sln
@@ -66,3 +77,4 @@ GODOT="C:/Users/menghl2/WorkSpace/Tools/Godot_v4.8-stable_mono_win64/Godot_v4.8-
 | 2026-12-17 | TASK-001 完成:补快速开始,更新当前状态 |
 | 2026-12-17 | V1 任务分解:新增 PRD 与 TASK-002..007 卡,下一步指向 TASK-002 |
 | 2026-12-17 | 结构重组:src/ + tests/ 布局,快速开始命令更新 |
+| 2026-12-17 | 新增 run.cmd / test.cmd 便捷入口;快速开始补编译说明(dotnet build,无 godot build) |

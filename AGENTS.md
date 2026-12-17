@@ -120,6 +120,8 @@ dotnet test src/SolarSystem.sln         # 单元测试(tests/)
 "$GODOT" --path src                     # 带窗口运行
 ```
 
+人类便捷入口(封装上述命令):仓库根 `run.cmd`(构建 + 窗口运行)、`test.cmd`(单元测试)。
+
 ## 6. 验证(改完必跑)
 
 | 改动类型 | 必须证明 |
@@ -169,3 +171,4 @@ dotnet test src/SolarSystem.sln         # 单元测试(tests/)
 | 2026-12-17 | TASK-001 完成:更新第 1 节阶段、第 5 节引擎事实与命令 |
 | 2026-12-17 | V1 分解落地:第 1 节阶段指向 TASK-002 与 V1-PRD |
 | 2026-12-17 | 结构重组:第 3/5/6 节更新为 src + tests 布局(用户裁决根目录清洁化) |
+| 2026-12-17 | 第 5 节补人类便捷入口(run.cmd / test.cmd) |
