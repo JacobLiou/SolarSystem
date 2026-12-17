@@ -1,0 +1,17 @@
+# Godot 4
+.godot/
+*.translation
+
+# .NET / C#
+bin/
+obj/
+*.user
+.vs/
+
+# AI Agent 临时上下文(契约见 AGENTS.md 第 8 节)
+.agent/
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
