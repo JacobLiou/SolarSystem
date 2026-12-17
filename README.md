@@ -40,15 +40,16 @@ V1 已分解为 6 个任务([V1-PRD](docs/prd/V1-PRD.md)),下一步:**[TASK-002 
 前置:本机 .NET 10 SDK(TASK-001 已验证,无需额外运行时)。
 
 ```bash
-# 构建 C# 程序集
-dotnet build
+# 构建(游戏 + 测试)与单元测试
+dotnet build src/SolarSystem.sln
+dotnet test src/SolarSystem.sln
 
 # 无头验证(不开窗口,应输出 "Solar Orrery online — runtime: .NET 10.x")
 GODOT="C:/Users/menghl2/WorkSpace/Tools/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64_console.exe"
-"$GODOT" --headless --path . --quit
+"$GODOT" --headless --path src --quit
 
 # 带窗口运行
-"$GODOT" --path .
+"$GODOT" --path src
 ```
 
 引擎事实与踩坑记录:[knowledge/technology/engine-install.md](knowledge/technology/engine-install.md)。
@@ -60,3 +61,4 @@ GODOT="C:/Users/menghl2/WorkSpace/Tools/Godot_v4.8-stable_mono_win64/Godot_v4.8-
 | 2026-12-17 | 初版 |
 | 2026-12-17 | TASK-001 完成:补快速开始,更新当前状态 |
 | 2026-12-17 | V1 任务分解:新增 PRD 与 TASK-002..007 卡,下一步指向 TASK-002 |
+| 2026-12-17 | 结构重组:src/ + tests/ 布局,快速开始命令更新 |

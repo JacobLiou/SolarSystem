@@ -62,11 +62,15 @@
 | 外部资料链接(NASA 贴图等) | [knowledge/references/](knowledge/references/README.md) |
 | 临时计划/工作状态(不入库) | `.agent/`(本地目录,gitignored) |
 
-Godot 实现目录(归「代码」层,随 TASK-001 创建于仓库根):
+实现代码(标准 src + tests 结构,2026-12-17 重组):
 
 ```text
-project.godot            # Godot 项目根 = 仓库根
-scenes/  scripts/  shaders/  assets/
+src/                        # Godot 项目根(引擎项目整体)
+├── project.godot           # Godot 项目根 = src/
+├── SolarSystem.sln         # 解决方案(含 src 与 tests 两个项目,经典 .sln 格式)
+├── SolarSystem.csproj
+└── scenes/ scripts/ shaders/ assets/ data/   # Godot 标准目录;data/ 由 TASK-002 创建
+tests/                      # xunit 单元测试(逻辑层:数据加载 / SimClock / 轨道计算)
 ```
 
 按需创建、禁止空壳:`skills/`(可复用 Agent 能力)、`evals/`(质量评估)——出现第一个真实需求前不建。
@@ -109,18 +113,20 @@ knowledge/
 # 引擎命令行(统一用 console 变体)
 GODOT="C:/Users/menghl2/WorkSpace/Tools/Godot_v4.8-stable_mono_win64/Godot_v4.8-stable_mono_win64_console.exe"
 
-dotnet build                            # C# 编译验证(输出到 .godot/mono/temp/bin/Debug/)
-"$GODOT" --headless --import --path .   # 资源导入验证(生成/刷新 .godot/)
-"$GODOT" --headless --path . --quit     # 无头运行主场景验证
-"$GODOT" --path .                       # 带窗口运行
+dotnet build src/SolarSystem.sln        # C# 编译验证(src 输出到 src/.godot/mono/temp/bin/Debug/)
+dotnet test src/SolarSystem.sln         # 单元测试(tests/)
+"$GODOT" --headless --import --path src # 资源导入验证(生成/刷新 src/.godot/)
+"$GODOT" --headless --path src --quit   # 无头运行主场景验证
+"$GODOT" --path src                     # 带窗口运行
 ```
 
 ## 6. 验证(改完必跑)
 
 | 改动类型 | 必须证明 |
 |---|---|
-| C# 代码 | `dotnet build` 0 error |
-| 场景/资源 | `godot --headless --import` 成功 |
+| C# 代码 | `dotnet build src/SolarSystem.sln` 0 error |
+| 逻辑层代码/数据 | `dotnet test src/SolarSystem.sln` 全绿 |
+| 场景/资源 | `godot --headless --import --path src` 成功 |
 | 文档 | 相对链接全部可解析;导航索引已同步 |
 | 任务声称完成 | 任务卡验收标准逐条勾选,并留证据(命令输出/截图引用) |
 
@@ -162,3 +168,4 @@ dotnet build                            # C# 编译验证(输出到 .godot/mono/
 | 2026-12-17 | 初版:依《AI Native Repository最佳实践》定契约与路由 |
 | 2026-12-17 | TASK-001 完成:更新第 1 节阶段、第 5 节引擎事实与命令 |
 | 2026-12-17 | V1 分解落地:第 1 节阶段指向 TASK-002 与 V1-PRD |
+| 2026-12-17 | 结构重组:第 3/5/6 节更新为 src + tests 布局(用户裁决根目录清洁化) |

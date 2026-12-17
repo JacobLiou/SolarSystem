@@ -33,9 +33,11 @@
 - **已知噪音**:headless import 结束时打印若干 `Object was deleted while awaiting a callback`,为 4.8 已知行为
 - **zip 解压**:Git Bash 的 GNU tar 不支持 zip,用 Windows 自带 bsdtar(`C:/Windows/System32/tar.exe`)成功
 - **bash 陷阱**:在 Git Bash 里写 `2>nul`(PowerShell 习惯)会创建名为 `nul` 的真实文件,git 拒绝索引;bash 应写 `2>/dev/null`
+- **.NET 10 sln 模板**:`dotnet new sln` 默认生成新格式 `.slnx`;Godot 工具链兼容优先,须 `-f sln` 生成经典 `.sln`(2026-12-17 重组实测)
 
 ## 修订记录
 
 | 日期 | 变更 |
 |---|---|
 | 2026-12-17 | 初版(TASK-001 产出) |
+| 2026-12-17 | 结构重组:项目迁入 src/,命令改为 `--path src` / `dotnet build src/SolarSystem.sln`;补充 .slnx 模板坑 |
