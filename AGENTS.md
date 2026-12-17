@@ -30,7 +30,7 @@
 - 技术栈:**Godot 4(.NET 版)+ C#**(ADR-001、ADR-002)
 - 优先级裁判:**视觉艺术 > 技术学习**
 - V2 愿景:用户自造星系的创意工具 → **数据驱动架构是伏笔**
-- 当前阶段:骨架就绪(TASK-001 done),下一步 V1 视觉实现 → 看 [tasks/](tasks/)
+- 当前阶段:骨架就绪(TASK-001 done),下一步 [TASK-002 基础框架](tasks/TASK-002-base-framework.md);V1 分解见 [docs/prd/V1-PRD.md](docs/prd/V1-PRD.md)
 - 意图权威源:[docs/intention/Intension.md](docs/intention/Intension.md)
 
 ## 2. 硬规则(红线,违反 = 返工)
@@ -161,3 +161,4 @@ dotnet build                            # C# 编译验证(输出到 .godot/mono/
 |---|---|
 | 2026-12-17 | 初版:依《AI Native Repository最佳实践》定契约与路由 |
 | 2026-12-17 | TASK-001 完成:更新第 1 节阶段、第 5 节引擎事实与命令 |
+| 2026-12-17 | V1 分解落地:第 1 节阶段指向 TASK-002 与 V1-PRD |

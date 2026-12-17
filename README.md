@@ -14,7 +14,7 @@
 项目骨架就绪:[TASK-001](tasks/TASK-001-godot-env-setup.md) 已完成——
 Godot 4.8-stable mono(.NET 10.0.15 运行时)已安装于 `WorkSpace\Tools\`,
 `dotnet build` / 资源导入 / 主场景运行三重验证通过。
-下一步:V1 视觉实现(见 [Intension §三](docs/intention/Intension.md))。
+V1 已分解为 6 个任务([V1-PRD](docs/prd/V1-PRD.md)),下一步:**[TASK-002 基础框架](tasks/TASK-002-base-framework.md)**。
 
 ## 文档地图
 
@@ -59,3 +59,4 @@ GODOT="C:/Users/menghl2/WorkSpace/Tools/Godot_v4.8-stable_mono_win64/Godot_v4.8-
 |---|---|
 | 2026-12-17 | 初版 |
 | 2026-12-17 | TASK-001 完成:补快速开始,更新当前状态 |
+| 2026-12-17 | V1 任务分解:新增 PRD 与 TASK-002..007 卡,下一步指向 TASK-002 |

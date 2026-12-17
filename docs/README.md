@@ -13,7 +13,7 @@
 | 目录 | 回答的问题 | 当前状态 |
 |---|---|---|
 | [intention/](intention/Intension.md) | WHY:为什么做、边界、优先级 | ✅ [Intension.md](intention/Intension.md) |
-| [prd/](prd/README.md) | WHAT:产品需求 | 空,待 V1 PRD |
+| [prd/](prd/README.md) | WHAT:产品需求 | ✅ [V1-PRD.md](prd/V1-PRD.md) |
 | [spec/](spec/README.md) | CONTRACT:精确、可验证的行为 | 空,建议首篇《V1 视觉与交互契约》 |
 | [architecture/](architecture/README.md) | SYSTEM:结构与模块边界 | 空,TASK-001 后写首篇 |
 | [design/](design/README.md) | HOW:实现设计 | 空,随实现演进 |
