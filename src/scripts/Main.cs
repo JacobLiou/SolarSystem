@@ -27,7 +27,8 @@ public partial class Main : Node2D
         _view.ApplyTheme(theme);
 
         _clock = new SimClock(DefaultDaysPerSecond);
-        _screenshotPath = OS.GetEnvironment("ORRERY_SCREENSHOT");
+        var screenshotPath = OS.GetEnvironment("ORRERY_SCREENSHOT");
+        _screenshotPath = string.IsNullOrEmpty(screenshotPath) ? null : screenshotPath;
         GD.Print($"[SimClock] 初始化: 倍率 {DefaultDaysPerSecond} 天/秒, 纪元 {_view.Catalog.Epoch:yyyy-MM-dd}, 行星 {_view.Catalog.Planets.Count} 颗");
     }
 
@@ -50,16 +51,25 @@ public partial class Main : Node2D
     }
 
     /// <summary>视觉证据采集:设置 ORRERY_SCREENSHOT=path,第 120 帧截图后退出。
-    /// hdr_2d 开启时 viewport 缓冲是线性空间,保存前转 sRGB 以忠实于屏幕所见。</summary>
+    /// hdr_2d 开启时 viewport 缓冲是线性空间,保存前转 sRGB 以忠实于屏幕所见。
+    /// 注意:OS.GetEnvironment 未设置时返回 ""(非 null),必须用 IsNullOrEmpty 判空。</summary>
     private async void CaptureScreenshotAndQuit()
     {
         var path = _screenshotPath;
         _screenshotPath = null;
         await ToSignal(RenderingServer.Singleton, "frame_post_draw");
-        var image = GetViewport().GetTexture().GetImage();
-        ConvertLinearToSrgb(image);
-        image.SavePng(path);
-        GD.Print($"[Screenshot] saved: {path}");
+        try
+        {
+            var image = GetViewport().GetTexture().GetImage();
+            ConvertLinearToSrgb(image);
+            image.SavePng(path);
+            GD.Print($"[Screenshot] saved: {path}");
+        }
+        catch (Exception ex)
+        {
+            GD.PushError($"[Screenshot] failed: {ex.Message}");
+            return;
+        }
         GetTree().Quit();
     }
 

@@ -16,6 +16,8 @@
 | ImplicitUsings 歧义 | 开启后 `FileAccess` 在 Godot 与 System.IO 间二义 | 显式 `Godot.FileAccess`;或封装 res:// 读取 |
 | headless 也能查 shader | headless 运行会做 shader 编译检查 | shader 错误在 `--headless --path . --quit` 阶段即可暴露,无需开窗口 |
 | 屏幕级抓图不可靠 | CopyFromScreen 会被其他窗口遮挡 | 视觉证据用引擎内截图(ORRERY_SCREENSHOT),别用系统抓屏 |
+| **OS.GetEnvironment 空串陷阱** | 未设置的 env var 返回 `""` 而非 `null`,`is not null` 拦不住 → TASK-003 曾致窗口运行 2 秒后误自灭(截图机制误触发) | **一律用 `string.IsNullOrEmpty` 判空** |
+| **headless 会掩盖窗口级 bug** | `frame_post_draw` 信号在 headless 永不触发 → await 挂起 → headless 验证通过但窗口运行崩溃 | 涉及渲染信号/环境变量的改动,**必须实际窗口运行验证**(无头通过≠窗口通过) |
 
 ## 泛光(glow)配置
 
@@ -33,3 +35,4 @@
 | 日期 | 变更 |
 |---|---|
 | 2026-12-17 | 初版(TASK-003 踩坑沉淀) |
+| 2026-12-17 | 走查修复补录:OS.GetEnvironment 空串陷阱、headless 掩盖窗口级 bug(用户走查发现) |
